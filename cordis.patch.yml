@@ -1,0 +1,9 @@
+# dsh-precise-quote 的 bundle 层。
+#
+# 作为 profile bundle 安装时（dsh plugin --profile <name> add link:<包目录>），
+# 下面这行把插件插入 Loader，并声明式禁用内置 message-quotes 以避免双浮条冲突。
+- id: message-quotes
+  disabled: true
+- insert:
+    - id: precise-quote
+      name: dsh-precise-quote

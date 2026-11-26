@@ -1,0 +1,65 @@
+{
+	"name": "dsh-precise-quote",
+	"version": "0.7.1",
+	"description": "面向 DeepSeek Harness 的精确划词引用与批注插件：选中对话里的任意文字，连同批注加入待发队列，常驻输入框上方，可拖拽排序，序号动态调整；发送后每条引用渲染为卡片，点击 `↑` 回到原文。几乎所有选得中的文字都能引用：思考过程、工具卡片、命令输出、错误信息、搜索结果，乃至已发送的引用卡片，跨段落、跨多条消息也不例外。",
+	"icon": "icon.svg",
+	"license": "MIT",
+	"author": "yxn3hc",
+	"keywords": [
+		"dsh",
+		"dsh-plugin",
+		"deepseek-harness",
+		"quote",
+		"precise-quote",
+		"selection",
+		"annotation",
+		"composer-chip"
+	],
+	"type": "module",
+	"main": "lib/index.js",
+	"engines": {
+		"dsh": ">=0.2.2-rc.1",
+		"node": ">=18"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"exports": {
+		".": "./lib/index.js",
+		"./client": "./lib/client.js",
+		"./package.json": "./package.json",
+		"./locale/*.json": "./locale/*.json"
+	},
+	"files": [
+		"icon.svg",
+		"lib",
+		"locale",
+		"test",
+		"docs",
+		"cordis.patch.yml",
+		"README.md",
+		"README.en.md",
+		"CHANGELOG.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"test": "node test/check.mjs && node test/quote.mjs && node test/render.mjs && node test/location.mjs && node test/headtail.mjs && node test/crossfold.mjs && node test/quotecard.mjs && node test/badge.mjs && node test/nolocate.mjs && node test/history.mjs && node test/readfold.mjs && node test/foldpress.mjs && node test/nestedfold.mjs && node test/content.mjs && node test/blockpath.mjs && node test/badgekeep.mjs"
+	},
+	"dsh": {
+		"manifestVersion": 1,
+		"bundle": {
+			"patch": "./cordis.patch.yml"
+		},
+		"client": {
+			"platform": "web"
+		}
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/yxn3hc/dsh-precise-quote.git"
+	},
+	"homepage": "https://github.com/yxn3hc/dsh-precise-quote#readme",
+	"bugs": {
+		"url": "https://github.com/yxn3hc/dsh-precise-quote/issues"
+	}
+}
